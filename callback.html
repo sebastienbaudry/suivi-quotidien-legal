@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retour d’autorisation — Suivi quotidien du budget</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+header{border-bottom:1px solid #ddd;padding-bottom:1rem}
+code,pre{word-break:break-all;background:#f4f4f4;padding:.5rem;border-radius:4px}
+</style>
+</head>
+<body>
+<header><h1>Retour d’autorisation</h1></header>
+<p id="message">Lecture des paramètres de retour…</p>
+<p id="code-block" hidden>
+  Code d’autorisation :<br>
+  <pre id="code"></pre>
+</p>
+<p id="state-block" hidden>
+  State :<br>
+  <pre id="state"></pre>
+</p>
+<p id="error-block" hidden>
+  Erreur : <code id="error"></code><br>
+  <span id="error-description"></span>
+</p>
+<p>Copiez uniquement la valeur du <strong>code</strong>, puis lancez la synchronisation avec <code>--auth-code &lt;code&gt;</code>. Ne partagez pas ce code.</p>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+  const state = params.get("state");
+  const error = params.get("error");
+  if (error) {
+    document.getElementById("message").textContent = "L’autorisation n’a pas abouti.";
+    document.getElementById("error").textContent = error;
+    document.getElementById("error-description").textContent = params.get("error_description") || "";
+    document.getElementById("error-block").hidden = false;
+  } else if (code) {
+    document.getElementById("message").textContent = "Autorisation reçue. Copiez le code ci-dessous.";
+    document.getElementById("code").textContent = code;
+    document.getElementById("code-block").hidden = false;
+    if (state) {
+      document.getElementById("state").textContent = state;
+      document.getElementById("state-block").hidden = false;
+    }
+  } else {
+    document.getElementById("message").textContent = "Aucun code d’autorisation dans l’URL. Relancez l’autorisation.";
+  }
+</script>
+<p><a href="index.html">Retour à l’accueil</a></p>
+</body>
+</html>
